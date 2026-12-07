@@ -45,9 +45,9 @@ jobs:
           node-version: 26.13.1
           registry-url: https://registry.npmjs.org/
       - run: |
-          tag=latest
-          if [[ ${GITHUB_REF_NAME} == *-* ]]; then tag=next; fi
-          npm publish ./mtm-canvas-*.tgz --tag "$tag" --access public --provenance
+          tag_args=()
+          if [[ ${GITHUB_REF_NAME} == *-* ]]; then tag_args=(--tag next); fi
+          npm publish ./mtm-canvas-*.tgz "${tag_args[@]}" --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
