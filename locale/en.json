@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MTM Canvas",
+    "description": "Open Canvas in the sidebar to view the graph supplied by the host. The graph is read-only. Set its title in your profile patch."
+  }
+}
